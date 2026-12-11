@@ -205,9 +205,9 @@
       </div>
     </div>
     <div class="mode-switch">
-      <button class="btn btn-outline btn-sm" id="btnSwitchParent" onclick="switchAuthView('parent')">Portal Wali Murid</button>
-      <button class="btn btn-primary btn-sm" id="btnSwitchStaff" onclick="switchAuthView('staff')">Login Tata Usaha / Kepsek</button>
-      <button class="btn btn-danger btn-sm hidden" id="btnLogout" onclick="logout()">Keluar</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSwitchParent" onclick="switchAuthView('parent')">Portal Wali Murid</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnSwitchStaff" onclick="switchAuthView('staff')">Login Tata Usaha / Kepsek</button>
+      <button type="button" class="btn btn-danger btn-sm hidden" id="btnLogout" onclick="logout()">Keluar</button>
     </div>
   </header>
 
@@ -231,7 +231,7 @@
           <label>PIN Akses (Tanggal Lahir DDMMYY / 4 Digit Terakhir WA)</label>
           <input type="password" id="parentPinInput" placeholder="Masukkan PIN" />
         </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginParent()">
+        <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginParent()">
           Lihat Rincian Tagihan
         </button>
       </div>
@@ -249,7 +249,7 @@
           <label>Password</label>
           <input type="password" id="staffPassInput" placeholder="Masukkan password" />
         </div>
-        <button class="btn btn-navy" style="width:100%;justify-content:center;" onclick="loginStaff()">
+        <button type="button" class="btn btn-navy" style="width:100%;justify-content:center;" onclick="loginStaff()">
           Masuk ke Sistem Keuangan
         </button>
       </div>
@@ -300,7 +300,7 @@
             <label>Foto / Screenshot Bukti Transfer (Otomatis Dikompres)</label>
             <input type="file" id="pFileBukti" accept="image/*" />
           </div>
-          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitTransferProof()">
+          <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitTransferProof()">
             Kirim Bukti Transfer ke Tata Usaha
           </button>
         </div>
@@ -310,8 +310,8 @@
             <h3 class="card-title">Rekening Resmi &amp; Bantuan TU</h3>
             <div class="alert alert-info" id="pRekeningText">-</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="copyRekening()">Salin Nomor Rekening</button>
-              <button class="btn btn-wa btn-sm" onclick="openParentWaAdmin()">Konfirmasi ke WA Tata Usaha</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyRekening()">Salin Nomor Rekening</button>
+              <button type="button" class="btn btn-wa btn-sm" onclick="openParentWaAdmin()">Konfirmasi ke WA Tata Usaha</button>
             </div>
           </div>
 
@@ -379,21 +379,21 @@
       </div>
 
       <div class="tabs no-print">
-        <button class="tab-btn active" data-tab="tabSiswa" onclick="switchTuTab('tabSiswa', this)">Data Siswa &amp; Kirim WA</button>
-        <button class="tab-btn" data-tab="tabAntrean" onclick="switchTuTab('tabAntrean', this)">
+        <button type="button" class="tab-btn active" data-tab="tabSiswa" onclick="switchTuTab('tabSiswa', this)">Data Siswa &amp; Kirim WA</button>
+        <button type="button" class="tab-btn" data-tab="tabAntrean" onclick="switchTuTab('tabAntrean', this)">
           Verifikasi Transfer <span class="badge badge-amber" id="badgeAntrean">0</span>
         </button>
-        <button class="tab-btn" data-tab="tabJurnal" onclick="switchTuTab('tabJurnal', this)">Jurnal Kas &amp; Kuitansi</button>
-        <button class="tab-btn admin-only" data-tab="tabTagihanMassal" onclick="switchTuTab('tabTagihanMassal', this)">Kelola Tagihan &amp; Import</button>
-        <button class="tab-btn admin-only" data-tab="tabPengguna" onclick="switchTuTab('tabPengguna', this)">Kelola Pengguna</button>
-        <button class="tab-btn" data-tab="tabCetak" onclick="switchTuTab('tabCetak', this)">Rekap &amp; Cetak Dokumen</button>
+        <button type="button" class="tab-btn" data-tab="tabJurnal" onclick="switchTuTab('tabJurnal', this)">Jurnal Kas &amp; Kuitansi</button>
+        <button type="button" class="tab-btn admin-only" data-tab="tabTagihanMassal" onclick="switchTuTab('tabTagihanMassal', this)">Kelola Tagihan &amp; Import</button>
+        <button type="button" class="tab-btn admin-only" data-tab="tabPengguna" onclick="switchTuTab('tabPengguna', this)">Kelola Pengguna</button>
+        <button type="button" class="tab-btn" data-tab="tabCetak" onclick="switchTuTab('tabCetak', this)">Rekap &amp; Cetak Dokumen</button>
       </div>
 
       <!-- TAB 1: DATA SISWA & KIRIM WA -->
       <div id="tabSiswa" class="tu-tab card no-print">
         <div class="card-title">
           <span>Daftar Tanggungan Siswa &amp; Pengingat WhatsApp Orang Tua</span>
-          <button class="btn btn-outline btn-sm" onclick="loadTuDashboard()">Segarkan Data</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadTuDashboard()">Segarkan Data</button>
         </div>
         <div class="grid-4" style="margin-bottom:12px;">
           <div>
@@ -511,7 +511,7 @@
                 </select>
               </div>
             </div>
-            <button class="btn btn-primary" onclick="generateMassBill()">Buat Tagihan Massal</button>
+            <button type="button" class="btn btn-primary" onclick="generateMassBill()">Buat Tagihan Massal</button>
           </div>
 
           <div class="card">
@@ -520,7 +520,7 @@
               Format kolom per baris: <code>NIS,Nama_Siswa,Kelas,Nama_Ortu,No_WA_Ortu,PIN</code>
             </p>
             <textarea id="csvStudentsInput" rows="6" placeholder="2026010,Budi Santoso,7A,Bapak Santoso,08123456789,120513"></textarea>
-            <button class="btn btn-navy" style="margin-top:10px;" onclick="importStudentsCsv()">Import ke Database Siswa</button>
+            <button type="button" class="btn btn-navy" style="margin-top:10px;" onclick="importStudentsCsv()">Import ke Database Siswa</button>
           </div>
         </div>
       </div>
@@ -551,7 +551,7 @@
               <label>Password Awal (Minimal 8 Karakter)</label>
               <input type="password" id="newUserPass" placeholder="Minimal 8 karakter" />
             </div>
-            <button class="btn btn-primary" onclick="createStaffUser()">Tambah Pengguna</button>
+            <button type="button" class="btn btn-primary" onclick="createStaffUser()">Tambah Pengguna</button>
           </div>
 
           <div class="card">
@@ -564,7 +564,7 @@
               <label>Password Baru (Minimal 8 Karakter)</label>
               <input type="password" id="newPassInput" placeholder="Masukkan password baru" />
             </div>
-            <button class="btn btn-navy" onclick="changeOwnPassword()">Simpan Password Baru</button>
+            <button type="button" class="btn btn-navy" onclick="changeOwnPassword()">Simpan Password Baru</button>
           </div>
         </div>
 
@@ -593,11 +593,11 @@
         <div class="card-title no-print">
           <span>Pusat Rekap &amp; Cetak Dokumen Tata Usaha</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="buildReport('kas_harian')">Rekap Kas Harian</button>
-            <button class="btn btn-outline btn-sm" onclick="buildReport('tunggakan_kelas')">Daftar Tunggakan Kelas</button>
-            <button class="btn btn-outline btn-sm" onclick="buildReport('kesiapan_ujian')">Kesiapan Administrasi Ujian</button>
-            <button class="btn btn-outline btn-sm" onclick="exportTunggakanCsv()">Ekspor CSV</button>
-            <button class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="buildReport('kas_harian')">Rekap Kas Harian</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="buildReport('tunggakan_kelas')">Daftar Tunggakan Kelas</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="buildReport('kesiapan_ujian')">Kesiapan Administrasi Ujian</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportTunggakanCsv()">Ekspor CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
           </div>
         </div>
 
@@ -620,7 +620,7 @@
     <div class="modal">
       <div class="card-title">
         <span id="kasirModalTitle">Kasir Pembayaran Siswa</span>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('kasirModal')">Tutup</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('kasirModal')">Tutup</button>
       </div>
       <div id="kasirItemsList" style="margin-bottom:12px;"></div>
       <div class="grid-2" style="margin-bottom:12px;">
@@ -640,12 +640,12 @@
         <label>Catatan Internal TU (Tidak tampil di portal wali murid)</label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="kasirCatatanInternal" placeholder="Misal: Janji pelunasan tgl 20..." />
-          <button class="btn btn-outline btn-sm" onclick="saveInternalNote()">Simpan Catatan</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="saveInternalNote()">Simpan Catatan</button>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong id="kasirTotalPreview">Total Bayar: Rp 0</strong>
-        <button class="btn btn-primary" onclick="submitKasirPayment()">Simpan &amp; Terbitkan Kuitansi</button>
+        <button type="button" class="btn btn-primary" onclick="submitKasirPayment()">Simpan &amp; Terbitkan Kuitansi</button>
       </div>
     </div>
   </div>
@@ -655,7 +655,7 @@
     <div class="modal">
       <div class="card-title">
         <span>Verifikasi Bukti Transfer Wali Murid</span>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('verifyModal')">Tutup</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('verifyModal')">Tutup</button>
       </div>
       <div id="verifyDetail" style="font-size:13px;margin-bottom:10px;"></div>
       <div style="text-align:center;background:#F8FAFC;padding:10px;border-radius:8px;margin-bottom:12px;">
@@ -666,8 +666,8 @@
         <input type="text" id="verifyCatatanInput" placeholder="Contoh: Nominal transfer sesuai mutasi / Foto buram" />
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn btn-danger" onclick="processVerify('REJECT')">Tolak / Minta Revisi</button>
-        <button class="btn btn-wa" onclick="processVerify('APPROVE')">Setujui &amp; Posting Kuitansi</button>
+        <button type="button" class="btn btn-danger" onclick="processVerify('REJECT')">Tolak / Minta Revisi</button>
+        <button type="button" class="btn btn-wa" onclick="processVerify('APPROVE')">Setujui &amp; Posting Kuitansi</button>
       </div>
     </div>
   </div>
@@ -708,8 +708,16 @@
     }
 
     function switchAuthView(mode) {
-      document.getElementById('parentLoginCard').classList.toggle('hidden', mode !== 'parent');
-      document.getElementById('staffLoginCard').classList.toggle('hidden', mode !== 'staff');
+      const isParent = mode === 'parent';
+      document.getElementById('parentLoginCard').classList.toggle('hidden', !isParent);
+      document.getElementById('staffLoginCard').classList.toggle('hidden', isParent);
+
+      const btnParent = document.getElementById('btnSwitchParent');
+      const btnStaff = document.getElementById('btnSwitchStaff');
+      btnParent.classList.toggle('btn-primary', isParent);
+      btnParent.classList.toggle('btn-outline', !isParent);
+      btnStaff.classList.toggle('btn-primary', !isParent);
+      btnStaff.classList.toggle('btn-outline', isParent);
     }
 
     function logout() {
@@ -962,8 +970,8 @@
         const statusBadge = s.totalSisa === 0
           ? '<span class="badge badge-green">Lunas</span>'
           : `<strong style="color:var(--red)">${rupiah(s.totalSisa)}</strong>`;
-        const bayarBtn = isAdmin ? `<button class="btn btn-primary btn-sm" onclick="openKasirModal('${escHtml(s.nis)}')">Bayar / Detail</button>` : '';
-        const waBtn = isAdmin && s.noWaOrtu ? `<button class="btn btn-wa btn-sm" onclick="sendWaOrtu('${escHtml(s.nis)}')">Kirim WA Ortu</button>` : '';
+        const bayarBtn = isAdmin ? `<button type="button" class="btn btn-primary btn-sm" onclick="openKasirModal('${escHtml(s.nis)}')">Bayar / Detail</button>` : '';
+        const waBtn = isAdmin && s.noWaOrtu ? `<button type="button" class="btn btn-wa btn-sm" onclick="sendWaOrtu('${escHtml(s.nis)}')">Kirim WA Ortu</button>` : '';
         return `<tr>
           <td>${escHtml(s.nis)}</td>
           <td><strong>${escHtml(s.nama)}</strong>${s.catatanInternal ? '<br><small style="color:var(--amber)">Catatan: ' + escHtml(s.catatanInternal) + '</small>' : ''}</td>
@@ -982,26 +990,27 @@
       if (!s) return;
       const belumLunas = s.tagihan.filter(t => t.sisa > 0);
       const rincianLines = belumLunas.length
-        ? belumLunas.map(t => `- ${t.namaTagihan}: ${rupiah(t.sisa)}`).join('
-')
+        ? belumLunas.map(t => `- ${t.namaTagihan}: ${rupiah(t.sisa)}`).join('\n')
         : '- Tidak ada tunggakan aktif (Status: LUNAS)';
       const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       const portalLink = `${state.tuData.portalUrl}?nis=${encodeURIComponent(s.nis)}`;
 
-      const pesan = `Assalamu'alaikum Wr. Wb.
-Yth. Bapak/Ibu Wali Murid dari ananda *${s.nama}* (Kelas *${s.kelas}*).
-
-Berikut kami sampaikan informasi rincian administrasi keuangan sekolah per tanggal ${tgl}:
-${rincianLines}
-*Total Tanggungan: ${rupiah(s.totalSisa)}*
-
-Cek rincian & konfirmasi bukti transfer mandiri melalui:
-${portalLink}
-
-Pembayaran tunai juga dilayani di Tata Usaha pada jam kerja (07.00 - 13.00 WIB). Abaikan pesan ini jika sudah melakukan pembayaran.
-
-Terima kasih.
-*Bagian Keuangan / TU ${state.tuData.sekolah}*`;
+      const pesan = [
+        "Assalamu'alaikum Wr. Wb.",
+        `Yth. Bapak/Ibu Wali Murid dari ananda *${s.nama}* (Kelas *${s.kelas}*).`,
+        '',
+        `Berikut kami sampaikan informasi rincian administrasi keuangan sekolah per tanggal ${tgl}:`,
+        rincianLines,
+        `*Total Tanggungan: ${rupiah(s.totalSisa)}*`,
+        '',
+        'Cek rincian & konfirmasi bukti transfer mandiri melalui:',
+        portalLink,
+        '',
+        'Pembayaran tunai juga dilayani di Tata Usaha pada jam kerja (07.00 - 13.00 WIB). Abaikan pesan ini jika sudah melakukan pembayaran.',
+        '',
+        'Terima kasih.',
+        `*Bagian Keuangan / TU ${state.tuData.sekolah}*`
+      ].join('\n');
 
       window.open(`https://wa.me/${s.noWaOrtu}?text=${encodeURIComponent(pesan)}`, '_blank');
       try {
@@ -1021,7 +1030,7 @@ Terima kasih.
           ? '<span class="badge badge-green">Disetujui</span>'
           : (a.status === 'Perlu Revisi' ? '<span class="badge badge-red">Perlu Revisi</span>' : '<span class="badge badge-amber">Menunggu</span>');
         const btn = (isAdmin && a.status === 'Menunggu Verifikasi')
-          ? `<button class="btn btn-primary btn-sm" onclick="openVerifyModal('${escHtml(a.idPengajuan)}')">Periksa Bukti</button>`
+          ? `<button type="button" class="btn btn-primary btn-sm" onclick="openVerifyModal('${escHtml(a.idPengajuan)}')">Periksa Bukti</button>`
           : `<small>${escHtml(a.diverifikasiOleh || '-')}</small>`;
         return `<tr>
           <td><strong>${escHtml(a.idPengajuan)}</strong></td>
@@ -1041,7 +1050,7 @@ Terima kasih.
       document.getElementById('tuJurnalBody').innerHTML = state.tuData.jurnal.map(j => {
         const isVoid = j.statusJurnal === 'VOID';
         const badge = isVoid ? '<span class="badge badge-red">VOID</span>' : '<span class="badge badge-green">VALID</span>';
-        const voidBtn = (isAdmin && !isVoid) ? `<button class="btn btn-danger btn-sm" onclick="voidReceipt('${escHtml(j.noKuitansi)}')">Void</button>` : '';
+        const voidBtn = (isAdmin && !isVoid) ? `<button type="button" class="btn btn-danger btn-sm" onclick="voidReceipt('${escHtml(j.noKuitansi)}')">Void</button>` : '';
         return `<tr>
           <td><strong>${escHtml(j.noKuitansi)}</strong></td>
           <td>${escHtml(j.tanggalBayar)}</td>
@@ -1051,7 +1060,7 @@ Terima kasih.
           <td class="text-right">${rupiah(j.totalBayar)}</td>
           <td>${badge}</td>
           <td style="white-space:nowrap;">
-            <button class="btn btn-outline btn-sm" onclick="printReceipt('${escHtml(j.noKuitansi)}')">Cetak Kuitansi</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="printReceipt('${escHtml(j.noKuitansi)}')">Cetak Kuitansi</button>
             ${voidBtn}
           </td>
         </tr>`;
@@ -1065,9 +1074,9 @@ Terima kasih.
         const isSelf = u.username === state.currentUser;
         const badge = u.aktif ? '<span class="badge badge-green">AKTIF</span>' : '<span class="badge badge-red">NONAKTIF</span>';
         const toggleBtn = !isSelf
-          ? `<button class="btn btn-outline btn-sm" onclick="toggleStaffStatus('${escHtml(u.username)}')">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
+          ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleStaffStatus('${escHtml(u.username)}')">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
           : '<small style="color:var(--muted)">Akun Aktif</small>';
-        const resetBtn = `<button class="btn btn-outline btn-sm" onclick="resetStaffPassword('${escHtml(u.username)}')">Reset Sandi</button>`;
+        const resetBtn = `<button type="button" class="btn btn-outline btn-sm" onclick="resetStaffPassword('${escHtml(u.username)}')">Reset Sandi</button>`;
         return `<tr>
           <td><strong>${escHtml(u.username)}</strong></td>
           <td>${escHtml(u.namaLengkap)}</td>
@@ -1154,7 +1163,7 @@ Terima kasih.
               <label>Potongan / Dispensasi (Saat Ini: ${rupiah(t.potongan)})</label>
               <div style="display:flex;gap:6px;">
                 <input type="number" id="pot_${escHtml(t.idRecord)}" placeholder="Nominal potongan" />
-                <button class="btn btn-outline btn-sm" onclick="applyDiscountItem('${escHtml(t.idRecord)}')">Set</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="applyDiscountItem('${escHtml(t.idRecord)}')">Set</button>
               </div>
             </div>
           </div>
@@ -1285,9 +1294,7 @@ Terima kasih.
       try {
         const raw = document.getElementById('csvStudentsInput').value.trim();
         if (!raw) return alert('Tempel data CSV siswa terlebih dahulu.');
-        const students = raw.split(/
-?
-/).map(line => {
+        const students = raw.split(/\r?\n/).map(line => {
           const [nis, nama, kelas, namaOrtu, noWaOrtu, pin] = line.split(',').map(x => (x || '').trim());
           return { nis, nama, kelas, namaOrtu, noWaOrtu, pin };
         }).filter(s => s.nis && s.nama);
@@ -1363,8 +1370,7 @@ Terima kasih.
       state.tuData.siswa.forEach(s => {
         rows.push([s.nis, `"${s.nama}"`, s.kelas, `"${s.namaOrtu}"`, s.noWaOrtu, s.totalTerbayar, s.totalSisa]);
       });
-      const blob = new Blob([rows.map(r => r.join(',')).join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'Rekap_Keuangan_ESSAPO_' + new Date().toISOString().slice(0, 10) + '.csv';
