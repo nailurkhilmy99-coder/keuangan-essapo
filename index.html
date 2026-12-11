@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keuangan Siswa — SMP Sunan Ampel Poncokusumo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F3D73;
+      --navy-dark: #0A294E;
+      --blue: #1D6FD8;
+      --blue-soft: #EBF3FE;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #DCE5F2;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --wa: #16A34A;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--blue);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #fff; color: var(--navy);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: #CBD5E1; }
+
+    .mode-switch { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #165BB5; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: #15803D; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: var(--blue-soft); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: #FECACA; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .container { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 61, 115, 0.05);
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 111, 216, 0.12);
+    }
+
+    .kpi-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-box.green { border-left-color: var(--green); }
+    .kpi-box.red { border-left-color: var(--red); }
+    .kpi-box.amber { border-left-color: var(--amber); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn {
+      background: #fff; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--blue-soft); color: var(--navy); font-weight: 700; font-size: 12px; }
+    tr:hover td { background: #F8FAFC; }
+    .text-right { text-align: right; }
+
+    .student-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .student-banner h2 { margin: 0 0 4px; font-size: 18px; }
+    .student-banner p { margin: 0; font-size: 13px; color: #CBD5E1; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 41, 78, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; max-width: 640px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 20px; border: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+    .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    .alert-info { background: var(--blue-soft); color: var(--navy); border: 1px solid #BFDBFE; }
+    .alert-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #FDE68A; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: #fff; color: #000; padding: 12px;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-badge">SA</div>
+      <div>
+        <h1>KEUANGAN SISWA — SMP SUNAN AMPEL PONCOKUSUMO</h1>
+        <p>keuangan.essapo.sch.id • Pembayaran, Verifikasi Transfer &amp; Administrasi TU</p>
+      </div>
+    </div>
+    <div class="mode-switch">
+      <button class="btn btn-outline btn-sm" id="btnSwitchParent" onclick="switchAuthView('parent')">Portal Wali Murid</button>
+      <button class="btn btn-primary btn-sm" id="btnSwitchStaff" onclick="switchAuthView('staff')">Login Tata Usaha / Kepsek</button>
+      <button class="btn btn-danger btn-sm hidden" id="btnLogout" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="configBanner" class="alert alert-warn no-print hidden">
+      <strong>Konfigurasi Backend:</strong> Masukkan URL Web App Google Apps Script Anda pada variabel <code>GAS_WEBAPP_URL</code> di dalam <code>index.html</code>.
+    </div>
+
+    <!-- HALAMAN LOGIN -->
+    <section id="authSection" class="no-print">
+      <div id="parentLoginCard" class="card" style="max-width:480px;margin:24px auto;">
+        <h2 class="card-title">Portal Cek Tagihan &amp; Konfirmasi Transfer</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          Masukkan <strong>NIS</strong> dan <strong>PIN Akses</strong> siswa untuk mengecek rincian administrasi dan mengunggah bukti transfer.
+        </p>
+        <div style="margin-bottom:12px;">
+          <label>Nomor Induk Siswa (NIS)</label>
+          <input type="text" id="parentNisInput" placeholder="Contoh: 2026001" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>PIN Akses (Tanggal Lahir DDMMYY / 4 Digit Terakhir WA)</label>
+          <input type="password" id="parentPinInput" placeholder="Masukkan PIN" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loginParent()">
+          Lihat Rincian Tagihan
+        </button>
+      </div>
+
+      <div id="staffLoginCard" class="card hidden" style="max-width:480px;margin:24px auto;">
+        <h2 class="card-title">Login Tata Usaha &amp; Kepala Sekolah</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          Masuk menggunakan akun resmi bagian keuangan atau akun monitoring Kepala Sekolah.
+        </p>
+        <div style="margin-bottom:12px;">
+          <label>Username</label>
+          <input type="text" id="staffUserInput" placeholder="Contoh: bendahara atau kepsek" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>Password</label>
+          <input type="password" id="staffPassInput" placeholder="Masukkan password" />
+        </div>
+        <button class="btn btn-navy" style="width:100%;justify-content:center;" onclick="loginStaff()">
+          Masuk ke Sistem Keuangan
+        </button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PORTAL ORANG TUA / SISWA -->
+    <section id="parentAppSection" class="hidden">
+      <div class="student-banner">
+        <div>
+          <h2 id="pStudentName">-</h2>
+          <p id="pStudentMeta">-</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;color:#CBD5E1;">SISA TANGGUNGAN AKTIF</div>
+          <div id="pTotalSisa" style="font-size:24px;font-weight:800;">Rp 0</div>
+          <div id="pTotalTerbayar" style="font-size:12px;color:#86EFAC;">Sudah dibayar: Rp 0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">1. Rincian Tagihan &amp; Kirim Bukti Transfer</h3>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px;">Pilih</th>
+                  <th>Nama Tagihan</th>
+                  <th class="text-right">Sisa</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pTagihanBody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label>Nominal Transfer (Rp)</label>
+              <input type="number" id="pNominalTransfer" placeholder="Contoh: 100000" />
+            </div>
+            <div>
+              <label>Tanggal Transfer</label>
+              <input type="date" id="pTglTransfer" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label>Foto / Screenshot Bukti Transfer (Otomatis Dikompres)</label>
+            <input type="file" id="pFileBukti" accept="image/*" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitTransferProof()">
+            Kirim Bukti Transfer ke Tata Usaha
+          </button>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 class="card-title">Rekening Resmi &amp; Bantuan TU</h3>
+            <div class="alert alert-info" id="pRekeningText">-</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="copyRekening()">Salin Nomor Rekening</button>
+              <button class="btn btn-wa btn-sm" onclick="openParentWaAdmin()">Konfirmasi ke WA Tata Usaha</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Status Verifikasi Upload Transfer</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Rincian</th>
+                    <th class="text-right">Nominal</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pPengajuanBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Riwayat Pembayaran Sah (Kuitansi)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Kuitansi</th>
+                    <th>Tanggal</th>
+                    <th>Rincian</th>
+                    <th class="text-right">Jumlah</th>
+                  </tr>
+                </thead>
+                <tbody id="pRiwayatBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD TATA USAHA & KEPALA SEKOLAH -->
+    <section id="tuAppSection" class="hidden">
+      <div id="readonlyNotice" class="alert alert-info no-print hidden">
+        <strong>Mode Monitoring Kepala Sekolah (Read-Only):</strong> Anda dapat memantau seluruh arus kas, piutang per kelas, dan mencetak laporan keuangan.
+      </div>
+
+      <div class="grid-4 no-print" style="margin-bottom:16px;">
+        <div class="kpi-box green">
+          <div class="kpi-label">Pemasukan Hari Ini</div>
+          <div class="kpi-val" id="kpiMasukHariIni">Rp 0</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="kpiRincianHariIni">Tunai: Rp 0 | Transfer: Rp 0</div>
+        </div>
+        <div class="kpi-box red">
+          <div class="kpi-label">Total Piutang / Tanggungan Aktif</div>
+          <div class="kpi-val" id="kpiTotalPiutang">Rp 0</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-label">Antrean Bukti Transfer</div>
+          <div class="kpi-val" id="kpiAntrean">0 Menunggu</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Siswa Aktif</div>
+          <div class="kpi-val" id="kpiTotalSiswa">0 Siswa</div>
+        </div>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" data-tab="tabSiswa" onclick="switchTuTab('tabSiswa', this)">Data Siswa &amp; Kirim WA</button>
+        <button class="tab-btn" data-tab="tabAntrean" onclick="switchTuTab('tabAntrean', this)">
+          Verifikasi Transfer <span class="badge badge-amber" id="badgeAntrean">0</span>
+        </button>
+        <button class="tab-btn" data-tab="tabJurnal" onclick="switchTuTab('tabJurnal', this)">Jurnal Kas &amp; Kuitansi</button>
+        <button class="tab-btn admin-only" data-tab="tabTagihanMassal" onclick="switchTuTab('tabTagihanMassal', this)">Kelola Tagihan &amp; Import</button>
+        <button class="tab-btn admin-only" data-tab="tabPengguna" onclick="switchTuTab('tabPengguna', this)">Kelola Pengguna</button>
+        <button class="tab-btn" data-tab="tabCetak" onclick="switchTuTab('tabCetak', this)">Rekap &amp; Cetak Dokumen</button>
+      </div>
+
+      <!-- TAB 1: DATA SISWA & KIRIM WA -->
+      <div id="tabSiswa" class="tu-tab card no-print">
+        <div class="card-title">
+          <span>Daftar Tanggungan Siswa &amp; Pengingat WhatsApp Orang Tua</span>
+          <button class="btn btn-outline btn-sm" onclick="loadTuDashboard()">Segarkan Data</button>
+        </div>
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div>
+            <label>Filter Kelas</label>
+            <select id="filterKelas" onchange="renderSiswaTable()">
+              <option value="ALL">Semua Kelas (7A - 9E)</option>
+            </select>
+          </div>
+          <div>
+            <label>Filter Status Tanggungan</label>
+            <select id="filterStatus" onchange="renderSiswaTable()">
+              <option value="ALL">Semua Status</option>
+              <option value="UNPAID">Masih Ada Tanggungan</option>
+              <option value="PAID">Sudah Lunas</option>
+            </select>
+          </div>
+          <div>
+            <label>Minimal Tunggakan (Rp)</label>
+            <input type="number" id="filterMinTunggakan" placeholder="0" oninput="renderSiswaTable()" />
+          </div>
+          <div>
+            <label>Cari Nama / NIS</label>
+            <input type="text" id="filterSearch" placeholder="Ketik nama atau NIS..." oninput="renderSiswaTable()" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Wali Murid / WA</th>
+                <th class="text-right">Terbayar</th>
+                <th class="text-right">Sisa Tanggungan</th>
+                <th>Log WA Terakhir</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tuSiswaBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: ANTREAN VERIFIKASI TRANSFER -->
+      <div id="tabAntrean" class="tu-tab card hidden no-print">
+        <h3 class="card-title">Antrean Bukti Transfer dari Wali Murid</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Waktu</th>
+                <th>Siswa</th>
+                <th>Rincian Tagihan</th>
+                <th class="text-right">Nominal</th>
+                <th>Tgl Transfer</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tuAntreanBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: JURNAL KAS & KUITANSI -->
+      <div id="tabJurnal" class="tu-tab card hidden no-print">
+        <h3 class="card-title">Jurnal Pembayaran Masuk (Kasir &amp; Transfer)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Kuitansi</th>
+                <th>Tanggal</th>
+                <th>Siswa</th>
+                <th>Rincian</th>
+                <th>Metode</th>
+                <th class="text-right">Total</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tuJurnalBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: KELOLA TAGIHAN MASSAL & IMPORT SISWA -->
+      <div id="tabTagihanMassal" class="tu-tab hidden no-print">
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Generate Tagihan Massal per Kelas / Angkatan</h3>
+            <div style="margin-bottom:10px;">
+              <label>Kode Tagihan Unik (Tanpa Spasi)</label>
+              <input type="text" id="newBillKode" placeholder="Contoh: SPP-2027-01" />
+            </div>
+            <div style="margin-bottom:10px;">
+              <label>Nama Tagihan</label>
+              <input type="text" id="newBillNama" placeholder="Contoh: SPP Bulan Januari 2027" />
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label>Nominal Baku (Rp)</label>
+                <input type="number" id="newBillNominal" placeholder="100000" />
+              </div>
+              <div>
+                <label>Target Kelas</label>
+                <select id="newBillTarget">
+                  <option value="SEMUA">Semua Siswa Aktif</option>
+                  <option value="7">Seluruh Kelas 7</option>
+                  <option value="8">Seluruh Kelas 8</option>
+                  <option value="9">Seluruh Kelas 9</option>
+                  <option value="9A">Khusus Kelas 9A</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="generateMassBill()">Buat Tagihan Massal</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Import Data Siswa Massal (Format CSV)</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:0;">
+              Format kolom per baris: <code>NIS,Nama_Siswa,Kelas,Nama_Ortu,No_WA_Ortu,PIN</code>
+            </p>
+            <textarea id="csvStudentsInput" rows="6" placeholder="2026010,Budi Santoso,7A,Bapak Santoso,08123456789,120513"></textarea>
+            <button class="btn btn-navy" style="margin-top:10px;" onclick="importStudentsCsv()">Import ke Database Siswa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: KELOLA PENGGUNA & GANTI PASSWORD -->
+      <div id="tabPengguna" class="tu-tab hidden no-print">
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Tambah Akun Pengguna Baru</h3>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label>Username (Huruf Kecil / Angka)</label>
+                <input type="text" id="newUserName" placeholder="Contoh: kasir_tu2" />
+              </div>
+              <div>
+                <label>Role / Hak Akses</label>
+                <select id="newUserRole">
+                  <option value="ADMIN_TU">ADMIN_TU (Kasir, WA, Verifikasi, Kelola)</option>
+                  <option value="KEPSEK_READONLY">KEPSEK_READONLY (Monitoring &amp; Cetak)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label>Nama Lengkap</label>
+              <input type="text" id="newUserFullname" placeholder="Contoh: Staf Keuangan / TU" />
+            </div>
+            <div style="margin-bottom:12px;">
+              <label>Password Awal (Minimal 8 Karakter)</label>
+              <input type="password" id="newUserPass" placeholder="Minimal 8 karakter" />
+            </div>
+            <button class="btn btn-primary" onclick="createStaffUser()">Tambah Pengguna</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Ganti Password Akun Saya</h3>
+            <div style="margin-bottom:10px;">
+              <label>Password Saat Ini</label>
+              <input type="password" id="oldPassInput" placeholder="Masukkan password lama" />
+            </div>
+            <div style="margin-bottom:12px;">
+              <label>Password Baru (Minimal 8 Karakter)</label>
+              <input type="password" id="newPassInput" placeholder="Masukkan password baru" />
+            </div>
+            <button class="btn btn-navy" onclick="changeOwnPassword()">Simpan Password Baru</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Daftar Pengguna Sistem</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Nama Lengkap</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Login Terakhir</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tuPenggunaBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: REKAP & CETAK DOKUMEN -->
+      <div id="tabCetak" class="tu-tab card">
+        <div class="card-title no-print">
+          <span>Pusat Rekap &amp; Cetak Dokumen Tata Usaha</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="buildReport('kas_harian')">Rekap Kas Harian</button>
+            <button class="btn btn-outline btn-sm" onclick="buildReport('tunggakan_kelas')">Daftar Tunggakan Kelas</button>
+            <button class="btn btn-outline btn-sm" onclick="buildReport('kesiapan_ujian')">Kesiapan Administrasi Ujian</button>
+            <button class="btn btn-outline btn-sm" onclick="exportTunggakanCsv()">Ekspor CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+
+        <div id="printArea">
+          <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;">
+            <div style="font-weight:800;font-size:16px;">SMP SUNAN AMPEL PONCOKUSUMO</div>
+            <div style="font-size:12px;">Bagian Keuangan &amp; Tata Usaha — Kecamatan Poncokusumo, Kabupaten Malang</div>
+            <div id="printDocTitle" style="font-weight:700;font-size:14px;margin-top:6px;">REKAPITULASI ADMINISTRASI KEUANGAN SISWA</div>
+          </div>
+          <div id="printDocBody">
+            <p style="font-size:13px;color:var(--muted);">Pilih jenis dokumen di atas atau klik tombol Cetak Kuitansi pada jurnal pembayaran.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KASIR BAYAR & POTONGAN -->
+  <div id="kasirModal" class="modal-backdrop no-print">
+    <div class="modal">
+      <div class="card-title">
+        <span id="kasirModalTitle">Kasir Pembayaran Siswa</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('kasirModal')">Tutup</button>
+      </div>
+      <div id="kasirItemsList" style="margin-bottom:12px;"></div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Metode Pembayaran</label>
+          <select id="kasirMetode">
+            <option value="Tunai">Tunai (Kas TU)</option>
+            <option value="Transfer">Transfer Bank</option>
+          </select>
+        </div>
+        <div>
+          <label>Tanggal Bayar</label>
+          <input type="date" id="kasirTanggal" />
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>Catatan Internal TU (Tidak tampil di portal wali murid)</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="kasirCatatanInternal" placeholder="Misal: Janji pelunasan tgl 20..." />
+          <button class="btn btn-outline btn-sm" onclick="saveInternalNote()">Simpan Catatan</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="kasirTotalPreview">Total Bayar: Rp 0</strong>
+        <button class="btn btn-primary" onclick="submitKasirPayment()">Simpan &amp; Terbitkan Kuitansi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFIKASI BUKTI TRANSFER -->
+  <div id="verifyModal" class="modal-backdrop no-print">
+    <div class="modal">
+      <div class="card-title">
+        <span>Verifikasi Bukti Transfer Wali Murid</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('verifyModal')">Tutup</button>
+      </div>
+      <div id="verifyDetail" style="font-size:13px;margin-bottom:10px;"></div>
+      <div style="text-align:center;background:#F8FAFC;padding:10px;border-radius:8px;margin-bottom:12px;">
+        <img id="verifyImage" src="" alt="Bukti Transfer" style="max-width:100%;max-height:360px;border-radius:6px;" />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>Catatan Verifikasi / Alasan Penolakan (Jika ditolak)</label>
+        <input type="text" id="verifyCatatanInput" placeholder="Contoh: Nominal transfer sesuai mutasi / Foto buram" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-danger" onclick="processVerify('REJECT')">Tolak / Minta Revisi</button>
+        <button class="btn btn-wa" onclick="processVerify('APPROVE')">Setujui &amp; Posting Kuitansi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA:
+    const GAS_WEBAPP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE';
+
+    let state = {
+      token: sessionStorage.getItem('essapo_fin_token') || '',
+      role: sessionStorage.getItem('essapo_fin_role') || '',
+      currentUser: sessionStorage.getItem('essapo_fin_user') || '',
+      parentData: null,
+      tuData: null,
+      activeKasirSiswa: null,
+      activeVerifyItem: null
+    };
+
+    const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function apiCall(payload) {
+      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.indexOf('PASTE_') === 0) {
+        document.getElementById('configBanner').classList.remove('hidden');
+        throw new Error('URL Google Apps Script belum diatur di index.html.');
+      }
+      const res = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ token: state.token }, payload))
+      });
+      return await res.json();
+    }
+
+    function switchAuthView(mode) {
+      document.getElementById('parentLoginCard').classList.toggle('hidden', mode !== 'parent');
+      document.getElementById('staffLoginCard').classList.toggle('hidden', mode !== 'staff');
+    }
+
+    function logout() {
+      sessionStorage.removeItem('essapo_fin_token');
+      sessionStorage.removeItem('essapo_fin_role');
+      sessionStorage.removeItem('essapo_fin_user');
+      location.reload();
+    }
+
+    async function loginParent() {
+      try {
+        const nis = document.getElementById('parentNisInput').value.trim();
+        const pin = document.getElementById('parentPinInput').value.trim();
+        const res = await apiCall({ action: 'loginParent', nis, pin });
+        if (!res.ok) return alert(res.message);
+        sessionStorage.setItem('essapo_fin_token', res.token);
+        sessionStorage.setItem('essapo_fin_role', 'PARENT');
+        sessionStorage.setItem('essapo_fin_user', nis);
+        state.token = res.token; state.role = 'PARENT'; state.currentUser = nis;
+        initApp();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function loginStaff() {
+      try {
+        const username = document.getElementById('staffUserInput').value.trim();
+        const password = document.getElementById('staffPassInput').value.trim();
+        const res = await apiCall({ action: 'loginStaff', username, password });
+        if (!res.ok) return alert(res.message);
+        sessionStorage.setItem('essapo_fin_token', res.token);
+        sessionStorage.setItem('essapo_fin_role', res.user.role);
+        sessionStorage.setItem('essapo_fin_user', res.user.username);
+        state.token = res.token; state.role = res.user.role; state.currentUser = res.user.username;
+        initApp();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function initApp() {
+      const params = new URLSearchParams(location.search);
+      if (params.get('nis')) {
+        document.getElementById('parentNisInput').value = params.get('nis');
+      }
+
+      if (!state.token) {
+        if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.indexOf('PASTE_') === 0) {
+          document.getElementById('configBanner').classList.remove('hidden');
+        }
+        return;
+      }
+
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('btnSwitchParent').classList.add('hidden');
+      document.getElementById('btnSwitchStaff').classList.add('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+
+      if (state.role === 'PARENT') {
+        document.getElementById('parentAppSection').classList.remove('hidden');
+        await loadParentDashboard();
+      } else {
+        document.getElementById('tuAppSection').classList.remove('hidden');
+        if (state.role === 'KEPSEK_READONLY') {
+          document.getElementById('readonlyNotice').classList.remove('hidden');
+          document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+        }
+        await loadTuDashboard();
+      }
+    }
+
+    /* ==================== PORTAL ORANG TUA ==================== */
+    async function loadParentDashboard() {
+      try {
+        const res = await apiCall({ action: 'getParentDashboard' });
+        if (!res.ok) {
+          alert(res.message);
+          if (res.code === 'UNAUTHORIZED') logout();
+          return;
+        }
+        state.parentData = res;
+        document.getElementById('pStudentName').textContent = res.siswa.nama + ' (Kelas ' + res.siswa.kelas + ')';
+        document.getElementById('pStudentMeta').textContent = 'NIS: ' + res.siswa.nis + ' | Wali Murid: ' + res.siswa.namaOrtu;
+        document.getElementById('pTotalSisa').textContent = rupiah(res.ringkasan.totalSisa);
+        document.getElementById('pTotalTerbayar').textContent = 'Sudah dibayar: ' + rupiah(res.ringkasan.totalTerbayar);
+        document.getElementById('pRekeningText').textContent = res.infoSekolah.rekening;
+        document.getElementById('pTglTransfer').value = new Date().toISOString().slice(0, 10);
+
+        document.getElementById('pTagihanBody').innerHTML = res.tagihan.map(t => {
+          const disabled = t.sisa <= 0 ? 'disabled' : '';
+          const badge = t.sisa <= 0
+            ? '<span class="badge badge-green">Lunas</span>'
+            : '<span class="badge badge-red">' + escHtml(t.status) + '</span>';
+          return `<tr>
+            <td><input type="checkbox" class="p-bill-chk" data-id="${escHtml(t.idRecord)}" data-nama="${escHtml(t.namaTagihan)}" data-sisa="${t.sisa}" ${disabled} onchange="recalcParentNominal()" /></td>
+            <td>${escHtml(t.namaTagihan)}</td>
+            <td class="text-right">${rupiah(t.sisa)}</td>
+            <td>${badge}</td>
+          </tr>`;
+        }).join('');
+
+        document.getElementById('pPengajuanBody').innerHTML = res.riwayatPengajuan.length
+          ? res.riwayatPengajuan.map(p => `<tr>
+              <td>${escHtml(p.tanggalTransfer)}</td>
+              <td>${escHtml(p.itemTeks)}<br><small style="color:var(--muted)">${escHtml(p.catatanTu)}</small></td>
+              <td class="text-right">${rupiah(p.nominalKlaim)}</td>
+              <td><span class="badge ${p.status === 'Disetujui' ? 'badge-green' : (p.status === 'Perlu Revisi' ? 'badge-red' : 'badge-amber')}">${escHtml(p.status)}</span></td>
+            </tr>`).join('')
+          : '<tr><td colspan="4" style="color:var(--muted)">Belum ada pengajuan transfer.</td></tr>';
+
+        document.getElementById('pRiwayatBody').innerHTML = res.riwayatBayar.length
+          ? res.riwayatBayar.map(r => `<tr>
+              <td><strong>${escHtml(r.noKuitansi)}</strong></td>
+              <td>${escHtml(r.tanggalBayar)}</td>
+              <td>${escHtml(r.rincianTeks)}</td>
+              <td class="text-right">${rupiah(r.totalBayar)}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="4" style="color:var(--muted)">Belum ada riwayat pembayaran.</td></tr>';
+      } catch (e) { alert(e.message); }
+    }
+
+    function recalcParentNominal() {
+      let sum = 0;
+      document.querySelectorAll('.p-bill-chk:checked').forEach(chk => { sum += Number(chk.dataset.sisa || 0); });
+      if (sum > 0) document.getElementById('pNominalTransfer').value = sum;
+    }
+
+    function compressImageToJpeg(file, maxWidth = 1100, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitTransferProof() {
+      try {
+        const checked = Array.from(document.querySelectorAll('.p-bill-chk:checked'));
+        const nominalKlaim = Number(document.getElementById('pNominalTransfer').value || 0);
+        const tanggalTransfer = document.getElementById('pTglTransfer').value;
+        const fileInput = document.getElementById('pFileBukti');
+
+        if (checked.length === 0 || nominalKlaim <= 0 || !fileInput.files[0]) {
+          return alert('Pilih minimal satu item tagihan, isi nominal transfer, dan pilih foto bukti transfer.');
+        }
+
+        let remaining = nominalKlaim;
+        const items = [];
+        for (const chk of checked) {
+          if (remaining <= 0) break;
+          const sisaItem = Number(chk.dataset.sisa || 0);
+          const alloc = Math.min(remaining, sisaItem);
+          items.push({ idRecord: chk.dataset.id, nama: chk.dataset.nama, bayar: alloc });
+          remaining -= alloc;
+        }
+
+        const base64Image = await compressImageToJpeg(fileInput.files[0]);
+        const res = await apiCall({
+          action: 'submitTransferProof',
+          items, nominalKlaim, tanggalTransfer, base64Image, mimeType: 'image/jpeg'
+        });
+        alert(res.message);
+        if (res.ok) {
+          fileInput.value = '';
+          await loadParentDashboard();
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    function copyRekening() {
+      if (!state.parentData) return;
+      navigator.clipboard.writeText(state.parentData.infoSekolah.rekening);
+      alert('Nomor rekening sekolah berhasil disalin.');
+    }
+
+    function openParentWaAdmin() {
+      if (!state.parentData) return;
+      const s = state.parentData.siswa;
+      const msg = `Assalamu'alaikum Wr. Wb. Bagian Keuangan SMP Sunan Ampel Poncokusumo, saya wali murid dari ananda *${s.nama}* (NIS: ${s.nis}, Kelas ${s.kelas}) ingin mengonfirmasi pembayaran administrasi sekolah.`;
+      window.open(`https://wa.me/${state.parentData.infoSekolah.waAdmin}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* ==================== DASHBOARD TU & KEPSEK ==================== */
+    async function loadTuDashboard() {
+      try {
+        const res = await apiCall({ action: 'getTuDashboard' });
+        if (!res.ok) {
+          alert(res.message);
+          if (res.code === 'UNAUTHORIZED') logout();
+          return;
+        }
+        state.tuData = res;
+        document.getElementById('kpiMasukHariIni').textContent = rupiah(res.kpi.masukHariIni);
+        document.getElementById('kpiRincianHariIni').textContent = `Tunai: ${rupiah(res.kpi.tunaiHariIni)} | Transfer: ${rupiah(res.kpi.transferHariIni)}`;
+        document.getElementById('kpiTotalPiutang').textContent = rupiah(res.kpi.totalPiutang);
+        document.getElementById('kpiAntrean').textContent = res.kpi.antreanMenunggu + ' Menunggu';
+        document.getElementById('badgeAntrean').textContent = res.kpi.antreanMenunggu;
+        document.getElementById('kpiTotalSiswa').textContent = res.siswa.length + ' Siswa';
+
+        const kelasSet = Array.from(new Set(res.siswa.map(s => s.kelas))).sort();
+        const selKelas = document.getElementById('filterKelas');
+        const currentVal = selKelas.value;
+        selKelas.innerHTML = '<option value="ALL">Semua Kelas</option>' +
+          kelasSet.map(k => `<option value="${escHtml(k)}">${escHtml(k)}</option>`).join('');
+        if (kelasSet.includes(currentVal)) selKelas.value = currentVal;
+
+        renderSiswaTable();
+        renderAntreanTable();
+        renderJurnalTable();
+        renderPenggunaTable();
+      } catch (e) { alert(e.message); }
+    }
+
+    function switchTuTab(tabId, btn) {
+      document.querySelectorAll('.tu-tab').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderSiswaTable() {
+      if (!state.tuData) return;
+      const kelas = document.getElementById('filterKelas').value;
+      const status = document.getElementById('filterStatus').value;
+      const minTunggakan = Number(document.getElementById('filterMinTunggakan').value || 0);
+      const q = document.getElementById('filterSearch').value.toLowerCase().trim();
+      const isAdmin = state.role === 'ADMIN_TU';
+
+      const filtered = state.tuData.siswa.filter(s => {
+        if (kelas !== 'ALL' && s.kelas !== kelas) return false;
+        if (status === 'UNPAID' && s.totalSisa <= 0) return false;
+        if (status === 'PAID' && s.totalSisa > 0) return false;
+        if (s.totalSisa < minTunggakan) return false;
+        if (q && !(s.nama.toLowerCase().includes(q) || s.nis.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('tuSiswaBody').innerHTML = filtered.map(s => {
+        const statusBadge = s.totalSisa === 0
+          ? '<span class="badge badge-green">Lunas</span>'
+          : `<strong style="color:var(--red)">${rupiah(s.totalSisa)}</strong>`;
+        const bayarBtn = isAdmin ? `<button class="btn btn-primary btn-sm" onclick="openKasirModal('${escHtml(s.nis)}')">Bayar / Detail</button>` : '';
+        const waBtn = isAdmin && s.noWaOrtu ? `<button class="btn btn-wa btn-sm" onclick="sendWaOrtu('${escHtml(s.nis)}')">Kirim WA Ortu</button>` : '';
+        return `<tr>
+          <td>${escHtml(s.nis)}</td>
+          <td><strong>${escHtml(s.nama)}</strong>${s.catatanInternal ? '<br><small style="color:var(--amber)">Catatan: ' + escHtml(s.catatanInternal) + '</small>' : ''}</td>
+          <td>${escHtml(s.kelas)}</td>
+          <td>${escHtml(s.namaOrtu)}<br><small style="color:var(--muted)">+${escHtml(s.noWaOrtu)}</small></td>
+          <td class="text-right">${rupiah(s.totalTerbayar)}</td>
+          <td class="text-right">${statusBadge}</td>
+          <td><small>${escHtml(s.logWaTerakhir || 'Belum pernah')}</small></td>
+          <td style="white-space:nowrap;">${bayarBtn} ${waBtn}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function sendWaOrtu(nis) {
+      const s = state.tuData.siswa.find(x => x.nis === nis);
+      if (!s) return;
+      const belumLunas = s.tagihan.filter(t => t.sisa > 0);
+      const rincianLines = belumLunas.length
+        ? belumLunas.map(t => `- ${t.namaTagihan}: ${rupiah(t.sisa)}`).join('
+')
+        : '- Tidak ada tunggakan aktif (Status: LUNAS)';
+      const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      const portalLink = `${state.tuData.portalUrl}?nis=${encodeURIComponent(s.nis)}`;
+
+      const pesan = `Assalamu'alaikum Wr. Wb.
+Yth. Bapak/Ibu Wali Murid dari ananda *${s.nama}* (Kelas *${s.kelas}*).
+
+Berikut kami sampaikan informasi rincian administrasi keuangan sekolah per tanggal ${tgl}:
+${rincianLines}
+*Total Tanggungan: ${rupiah(s.totalSisa)}*
+
+Cek rincian & konfirmasi bukti transfer mandiri melalui:
+${portalLink}
+
+Pembayaran tunai juga dilayani di Tata Usaha pada jam kerja (07.00 - 13.00 WIB). Abaikan pesan ini jika sudah melakukan pembayaran.
+
+Terima kasih.
+*Bagian Keuangan / TU ${state.tuData.sekolah}*`;
+
+      window.open(`https://wa.me/${s.noWaOrtu}?text=${encodeURIComponent(pesan)}`, '_blank');
+      try {
+        const logRes = await apiCall({ action: 'logWaSent', nis: s.nis });
+        if (logRes.ok) {
+          s.logWaTerakhir = logRes.logWaTerakhir;
+          renderSiswaTable();
+        }
+      } catch (e) {}
+    }
+
+    function renderAntreanTable() {
+      if (!state.tuData) return;
+      const isAdmin = state.role === 'ADMIN_TU';
+      document.getElementById('tuAntreanBody').innerHTML = state.tuData.antrean.map(a => {
+        const badge = a.status === 'Disetujui'
+          ? '<span class="badge badge-green">Disetujui</span>'
+          : (a.status === 'Perlu Revisi' ? '<span class="badge badge-red">Perlu Revisi</span>' : '<span class="badge badge-amber">Menunggu</span>');
+        const btn = (isAdmin && a.status === 'Menunggu Verifikasi')
+          ? `<button class="btn btn-primary btn-sm" onclick="openVerifyModal('${escHtml(a.idPengajuan)}')">Periksa Bukti</button>`
+          : `<small>${escHtml(a.diverifikasiOleh || '-')}</small>`;
+        return `<tr>
+          <td><strong>${escHtml(a.idPengajuan)}</strong></td>
+          <td>${escHtml(a.namaSiswa)} (${escHtml(a.kelas)})</td>
+          <td>${escHtml(a.itemTeks)}</td>
+          <td class="text-right">${rupiah(a.nominalKlaim)}</td>
+          <td>${escHtml(a.tanggalTransfer)}</td>
+          <td>${badge}</td>
+          <td>${btn}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderJurnalTable() {
+      if (!state.tuData) return;
+      const isAdmin = state.role === 'ADMIN_TU';
+      document.getElementById('tuJurnalBody').innerHTML = state.tuData.jurnal.map(j => {
+        const isVoid = j.statusJurnal === 'VOID';
+        const badge = isVoid ? '<span class="badge badge-red">VOID</span>' : '<span class="badge badge-green">VALID</span>';
+        const voidBtn = (isAdmin && !isVoid) ? `<button class="btn btn-danger btn-sm" onclick="voidReceipt('${escHtml(j.noKuitansi)}')">Void</button>` : '';
+        return `<tr>
+          <td><strong>${escHtml(j.noKuitansi)}</strong></td>
+          <td>${escHtml(j.tanggalBayar)}</td>
+          <td>${escHtml(j.namaSiswa)} (${escHtml(j.kelas)})</td>
+          <td>${escHtml(j.rincianTeks)}</td>
+          <td>${escHtml(j.metode)}</td>
+          <td class="text-right">${rupiah(j.totalBayar)}</td>
+          <td>${badge}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="printReceipt('${escHtml(j.noKuitansi)}')">Cetak Kuitansi</button>
+            ${voidBtn}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    /* ==================== KELOLA PENGGUNA ==================== */
+    function renderPenggunaTable() {
+      if (!state.tuData || state.role !== 'ADMIN_TU') return;
+      document.getElementById('tuPenggunaBody').innerHTML = (state.tuData.pengguna || []).map(u => {
+        const isSelf = u.username === state.currentUser;
+        const badge = u.aktif ? '<span class="badge badge-green">AKTIF</span>' : '<span class="badge badge-red">NONAKTIF</span>';
+        const toggleBtn = !isSelf
+          ? `<button class="btn btn-outline btn-sm" onclick="toggleStaffStatus('${escHtml(u.username)}')">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`
+          : '<small style="color:var(--muted)">Akun Aktif</small>';
+        const resetBtn = `<button class="btn btn-outline btn-sm" onclick="resetStaffPassword('${escHtml(u.username)}')">Reset Sandi</button>`;
+        return `<tr>
+          <td><strong>${escHtml(u.username)}</strong></td>
+          <td>${escHtml(u.namaLengkap)}</td>
+          <td>${escHtml(u.role)}</td>
+          <td>${badge}</td>
+          <td><small>${escHtml(u.lastLogin)}</small></td>
+          <td style="white-space:nowrap;">${toggleBtn} ${resetBtn}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function createStaffUser() {
+      try {
+        const res = await apiCall({
+          action: 'createStaffUser',
+          username: document.getElementById('newUserName').value,
+          role: document.getElementById('newUserRole').value,
+          namaLengkap: document.getElementById('newUserFullname').value,
+          password: document.getElementById('newUserPass').value
+        });
+        alert(res.message);
+        if (res.ok) {
+          document.getElementById('newUserName').value = '';
+          document.getElementById('newUserFullname').value = '';
+          document.getElementById('newUserPass').value = '';
+          await loadTuDashboard();
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    async function toggleStaffStatus(username) {
+      try {
+        const res = await apiCall({ action: 'toggleStaffStatus', username });
+        alert(res.message);
+        if (res.ok) await loadTuDashboard();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function resetStaffPassword(username) {
+      const newPassword = prompt('Masukkan password baru untuk akun "' + username + '" (minimal 8 karakter):');
+      if (!newPassword) return;
+      try {
+        const res = await apiCall({ action: 'resetStaffPassword', username, newPassword });
+        alert(res.message);
+      } catch (e) { alert(e.message); }
+    }
+
+    async function changeOwnPassword() {
+      try {
+        const res = await apiCall({
+          action: 'changePassword',
+          oldPassword: document.getElementById('oldPassInput').value,
+          newPassword: document.getElementById('newPassInput').value
+        });
+        alert(res.message);
+        if (res.ok) {
+          document.getElementById('oldPassInput').value = '';
+          document.getElementById('newPassInput').value = '';
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    /* ==================== MODAL KASIR & VERIFIKASI ==================== */
+    function openKasirModal(nis) {
+      const s = state.tuData.siswa.find(x => x.nis === nis);
+      if (!s) return;
+      state.activeKasirSiswa = s;
+      document.getElementById('kasirModalTitle').textContent = `Kasir: ${s.nama} (${s.kelas}) — NIS ${s.nis}`;
+      document.getElementById('kasirTanggal').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('kasirCatatanInternal').value = s.catatanInternal || '';
+
+      document.getElementById('kasirItemsList').innerHTML = s.tagihan.map(t => `
+        <div style="border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>${escHtml(t.namaTagihan)}</strong>
+            <span>Sisa: <strong>${rupiah(t.sisa)}</strong></span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Nominal Bayar Sekarang (Rp)</label>
+              <input type="number" class="kasir-pay-input" data-id="${escHtml(t.idRecord)}" max="${t.sisa}" value="${t.sisa > 0 ? t.sisa : 0}" ${t.sisa <= 0 ? 'disabled' : ''} oninput="recalcKasirTotal()" />
+            </div>
+            <div>
+              <label>Potongan / Dispensasi (Saat Ini: ${rupiah(t.potongan)})</label>
+              <div style="display:flex;gap:6px;">
+                <input type="number" id="pot_${escHtml(t.idRecord)}" placeholder="Nominal potongan" />
+                <button class="btn btn-outline btn-sm" onclick="applyDiscountItem('${escHtml(t.idRecord)}')">Set</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      recalcKasirTotal();
+      document.getElementById('kasirModal').classList.add('open');
+    }
+
+    function recalcKasirTotal() {
+      let total = 0;
+      document.querySelectorAll('.kasir-pay-input').forEach(inp => { total += Number(inp.value || 0); });
+      document.getElementById('kasirTotalPreview').textContent = 'Total Bayar: ' + rupiah(total);
+    }
+
+    async function applyDiscountItem(idRecord) {
+      const pot = Number(document.getElementById('pot_' + idRecord).value || 0);
+      const ket = prompt('Masukkan keterangan / dasar potongan (misal: Beasiswa Prestasi / Yatim):', 'Keringanan Sekolah');
+      if (ket === null) return;
+      try {
+        const res = await apiCall({ action: 'applyDiscount', idRecord, potongan: pot, keterangan: ket });
+        alert(res.message);
+        if (res.ok) {
+          await loadTuDashboard();
+          openKasirModal(state.activeKasirSiswa.nis);
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    async function saveInternalNote() {
+      try {
+        const res = await apiCall({
+          action: 'saveStudentNote',
+          nis: state.activeKasirSiswa.nis,
+          catatanInternal: document.getElementById('kasirCatatanInternal').value
+        });
+        alert(res.message);
+        if (res.ok) await loadTuDashboard();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function submitKasirPayment() {
+      try {
+        const items = [];
+        document.querySelectorAll('.kasir-pay-input').forEach(inp => {
+          const bayar = Number(inp.value || 0);
+          if (bayar > 0) items.push({ idRecord: inp.dataset.id, bayar });
+        });
+        if (items.length === 0) return alert('Isi nominal bayar minimal pada satu item tagihan.');
+
+        const res = await apiCall({
+          action: 'recordPayment',
+          nis: state.activeKasirSiswa.nis,
+          items,
+          metode: document.getElementById('kasirMetode').value,
+          tanggalBayar: document.getElementById('kasirTanggal').value
+        });
+        alert(res.message);
+        if (res.ok) {
+          closeModal('kasirModal');
+          await loadTuDashboard();
+          printReceipt(res.noKuitansi);
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    function openVerifyModal(idPengajuan) {
+      const item = state.tuData.antrean.find(x => x.idPengajuan === idPengajuan);
+      if (!item) return;
+      state.activeVerifyItem = item;
+      document.getElementById('verifyDetail').innerHTML = `
+        <strong>${escHtml(item.namaSiswa)} (${escHtml(item.kelas)})</strong> — NIS ${escHtml(item.nis)}<br>
+        Rincian: ${escHtml(item.itemTeks)}<br>
+        Nominal Klaim: <strong>${rupiah(item.nominalKlaim)}</strong> | Tgl Transfer: ${escHtml(item.tanggalTransfer)}
+      `;
+      document.getElementById('verifyImage').src = item.previewDataUrl || '';
+      document.getElementById('verifyCatatanInput').value = '';
+      document.getElementById('verifyModal').classList.add('open');
+    }
+
+    async function processVerify(decision) {
+      try {
+        const res = await apiCall({
+          action: 'verifyTransfer',
+          idPengajuan: state.activeVerifyItem.idPengajuan,
+          decision,
+          catatanTu: document.getElementById('verifyCatatanInput').value
+        });
+        alert(res.message);
+        if (res.ok) {
+          closeModal('verifyModal');
+          await loadTuDashboard();
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    async function voidReceipt(noKuitansi) {
+      const alasan = prompt('Masukkan alasan pembatalan (VOID) untuk kuitansi ' + noKuitansi + ':');
+      if (!alasan) return;
+      try {
+        const res = await apiCall({ action: 'voidPayment', noKuitansi, alasan });
+        alert(res.message);
+        if (res.ok) await loadTuDashboard();
+      } catch (e) { alert(e.message); }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ==================== TAGIHAN MASSAL & IMPORT ==================== */
+    async function generateMassBill() {
+      try {
+        const res = await apiCall({
+          action: 'generateMassBill',
+          kode: document.getElementById('newBillKode').value,
+          nama: document.getElementById('newBillNama').value,
+          nominal: document.getElementById('newBillNominal').value,
+          targetKelas: document.getElementById('newBillTarget').value
+        });
+        alert(res.message);
+        if (res.ok) await loadTuDashboard();
+      } catch (e) { alert(e.message); }
+    }
+
+    async function importStudentsCsv() {
+      try {
+        const raw = document.getElementById('csvStudentsInput').value.trim();
+        if (!raw) return alert('Tempel data CSV siswa terlebih dahulu.');
+        const students = raw.split(/
+?
+/).map(line => {
+          const [nis, nama, kelas, namaOrtu, noWaOrtu, pin] = line.split(',').map(x => (x || '').trim());
+          return { nis, nama, kelas, namaOrtu, noWaOrtu, pin };
+        }).filter(s => s.nis && s.nama);
+
+        const res = await apiCall({ action: 'importStudents', students });
+        alert(res.message);
+        if (res.ok) {
+          document.getElementById('csvStudentsInput').value = '';
+          await loadTuDashboard();
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    /* ==================== CETAK DOKUMEN & EKSPOR ==================== */
+    function printReceipt(noKuitansi) {
+      const j = state.tuData.jurnal.find(x => x.noKuitansi === noKuitansi);
+      if (!j) return;
+      switchTuTab('tabCetak', document.querySelector('[data-tab="tabCetak"]'));
+      document.getElementById('printDocTitle').textContent = 'KUITANSI PEMBAYARAN ADMINISTRASI SISWA';
+      document.getElementById('printDocBody').innerHTML = `
+        <table style="width:100%;border:1px solid #000;">
+          <tr><td><strong>No. Kuitansi</strong></td><td>${escHtml(j.noKuitansi)} ${j.statusJurnal === 'VOID' ? '(VOID / DIBATALKAN)' : ''}</td></tr>
+          <tr><td><strong>Tanggal Bayar</strong></td><td>${escHtml(j.tanggalBayar)}</td></tr>
+          <tr><td><strong>Nama Siswa / Kelas</strong></td><td>${escHtml(j.namaSiswa)} — Kelas ${escHtml(j.kelas)} (NIS: ${escHtml(j.nis)})</td></tr>
+          <tr><td><strong>Rincian Pembayaran</strong></td><td>${escHtml(j.rincianTeks)}</td></tr>
+          <tr><td><strong>Metode Pembayaran</strong></td><td>${escHtml(j.metode)}</td></tr>
+          <tr><td><strong>Total Diterima</strong></td><td><strong>${rupiah(j.totalBayar)}</strong></td></tr>
+        </table>
+        <div style="display:flex;justify-content:space-between;margin-top:28px;font-size:13px;">
+          <div>Penyetor / Wali Murid,<br><br><br>( .................................... )</div>
+          <div>Poncokusumo, ${escHtml(j.tanggalBayar)}<br>Petugas Tata Usaha,<br><br><br>( ${escHtml(j.petugas)} )</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 250);
+    }
+
+    function buildReport(type) {
+      if (!state.tuData) return;
+      if (type === 'kas_harian') {
+        const today = new Date().toISOString().slice(0, 10);
+        const list = state.tuData.jurnal.filter(j => j.tanggalBayar === today && j.statusJurnal === 'VALID');
+        document.getElementById('printDocTitle').textContent = 'REKAP KAS HARIAN (' + today + ')';
+        document.getElementById('printDocBody').innerHTML = `
+          <p><strong>Tunai:</strong> ${rupiah(state.tuData.kpi.tunaiHariIni)} | <strong>Transfer:</strong> ${rupiah(state.tuData.kpi.transferHariIni)} | <strong>Total:</strong> ${rupiah(state.tuData.kpi.masukHariIni)}</p>
+          <table>
+            <thead><tr><th>No. Kuitansi</th><th>Siswa</th><th>Rincian</th><th>Metode</th><th class="text-right">Nominal</th></tr></thead>
+            <tbody>${list.map(j => `<tr><td>${escHtml(j.noKuitansi)}</td><td>${escHtml(j.namaSiswa)} (${escHtml(j.kelas)})</td><td>${escHtml(j.rincianTeks)}</td><td>${escHtml(j.metode)}</td><td class="text-right">${rupiah(j.totalBayar)}</td></tr>`).join('')}</tbody>
+          </table>
+        `;
+      } else if (type === 'tunggakan_kelas') {
+        const list = state.tuData.siswa.filter(s => s.totalSisa > 0);
+        document.getElementById('printDocTitle').textContent = 'DAFTAR REKAPITULASI TANGGUNGAN SISWA';
+        document.getElementById('printDocBody').innerHTML = `
+          <table>
+            <thead><tr><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Wali Murid</th><th class="text-right">Sisa Tanggungan</th></tr></thead>
+            <tbody>${list.map(s => `<tr><td>${escHtml(s.nis)}</td><td>${escHtml(s.nama)}</td><td>${escHtml(s.kelas)}</td><td>${escHtml(s.namaOrtu)}</td><td class="text-right">${rupiah(s.totalSisa)}</td></tr>`).join('')}</tbody>
+          </table>
+        `;
+      } else if (type === 'kesiapan_ujian') {
+        document.getElementById('printDocTitle').textContent = 'REKAP STATUS ADMINISTRASI UJIAN / KELULUSAN';
+        document.getElementById('printDocBody').innerHTML = `
+          <table>
+            <thead><tr><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Status Administrasi</th><th>Keterangan</th></tr></thead>
+            <tbody>${state.tuData.siswa.map(s => `<tr><td>${escHtml(s.nis)}</td><td>${escHtml(s.nama)}</td><td>${escHtml(s.kelas)}</td><td>${s.totalSisa === 0 ? 'LUNAS' : 'BELUM LUNAS'}</td><td>${s.totalSisa === 0 ? 'Memenuhi syarat' : 'Perlu konfirmasi ke TU'}</td></tr>`).join('')}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    function exportTunggakanCsv() {
+      if (!state.tuData) return;
+      const rows = [['NIS', 'Nama_Siswa', 'Kelas', 'Nama_Ortu', 'No_WA', 'Total_Terbayar', 'Sisa_Tanggungan']];
+      state.tuData.siswa.forEach(s => {
+        rows.push([s.nis, `"${s.nama}"`, s.kelas, `"${s.namaOrtu}"`, s.noWaOrtu, s.totalTerbayar, s.totalSisa]);
+      });
+      const blob = new Blob([rows.map(r => r.join(',')).join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Rekap_Keuangan_ESSAPO_' + new Date().toISOString().slice(0, 10) + '.csv';
+      a.click();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
