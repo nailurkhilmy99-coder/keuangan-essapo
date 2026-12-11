@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --navy: #0F3D73;
@@ -515,12 +516,21 @@
           </div>
 
           <div class="card">
-            <h3 class="card-title">Import Data Siswa Massal (Format CSV)</h3>
+            <h3 class="card-title">
+              <span>Import Data Siswa (Upload Excel / CSV)</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadStudentTemplateExcel()">Download Template Excel (.xlsx)</button>
+            </h3>
             <p style="font-size:12px;color:var(--muted);margin-top:0;">
-              Format kolom per baris: <code>NIS,Nama_Siswa,Kelas,Nama_Ortu,No_WA_Ortu,PIN</code>
+              Unduh template Excel, isi data siswa sesuai kolom (<code>NIS, Nama_Siswa, Kelas, Nama_Ortu, No_WA_Ortu, PIN</code>), lalu unggah file <code>.xlsx / .xls / .csv</code> di bawah ini.
             </p>
-            <textarea id="csvStudentsInput" rows="6" placeholder="2026010,Budi Santoso,7A,Bapak Santoso,08123456789,120513"></textarea>
-            <button type="button" class="btn btn-navy" style="margin-top:10px;" onclick="importStudentsCsv()">Import ke Database Siswa</button>
+            <div style="margin-bottom:10px;">
+              <label>Pilih File Excel (.xlsx / .xls) atau CSV</label>
+              <input type="file" id="excelStudentsFile" accept=".xlsx,.xls,.csv" onchange="handleStudentFileSelect(event)" />
+            </div>
+            <div id="excelPreviewBox" class="alert alert-info hidden" style="margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-navy" id="btnImportExcel" onclick="importStudentsFromExcel()" disabled>
+              Upload &amp; Simpan ke Database Siswa
+            </button>
           </div>
         </div>
       </div>
@@ -674,7 +684,7 @@
 
   <script>
     // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA:
-    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwlCbYFcf0Z-t5C0uH4PGXmWTq0fEPOU-ypuyGA2y4IBaSl4QCZpHZylgX0fu7Td-0G/exec';
+    const GAS_WEBAPP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE';
 
     let state = {
       token: sessionStorage.getItem('essapo_fin_token') || '',
@@ -683,7 +693,8 @@
       parentData: null,
       tuData: null,
       activeKasirSiswa: null,
-      activeVerifyItem: null
+      activeVerifyItem: null,
+      parsedExcelStudents: []
     };
 
     const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -1275,7 +1286,7 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    /* ==================== TAGIHAN MASSAL & IMPORT ==================== */
+    /* ==================== TAGIHAN MASSAL & IMPORT EXCEL ==================== */
     async function generateMassBill() {
       try {
         const res = await apiCall({
@@ -1290,22 +1301,104 @@
       } catch (e) { alert(e.message); }
     }
 
-    async function importStudentsCsv() {
-      try {
-        const raw = document.getElementById('csvStudentsInput').value.trim();
-        if (!raw) return alert('Tempel data CSV siswa terlebih dahulu.');
-        const students = raw.split(/\r?\n/).map(line => {
-          const [nis, nama, kelas, namaOrtu, noWaOrtu, pin] = line.split(',').map(x => (x || '').trim());
-          return { nis, nama, kelas, namaOrtu, noWaOrtu, pin };
-        }).filter(s => s.nis && s.nama);
+    function downloadStudentTemplateExcel() {
+      if (typeof XLSX === 'undefined') {
+        return alert('Library Excel sedang dimuat, silakan coba beberapa detik lagi.');
+      }
+      const sampleRows = [
+        ['NIS', 'Nama_Siswa', 'Kelas', 'Nama_Ortu', 'No_WA_Ortu', 'PIN'],
+        ['2026010', 'Budi Santoso', '7A', 'Bapak Santoso', '081234567890', '120513'],
+        ['2026011', 'Siti Aminah', '7B', 'Ibu Aminah', '085712345678', '240813'],
+        ['2026012', 'Ahmad Fauzi', '8A', 'Bapak Fauzi', '082198765432', '051112']
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+      ws['!cols'] = [
+        { wch: 14 }, { wch: 24 }, { wch: 10 }, { wch: 22 }, { wch: 18 }, { wch: 12 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Template_Siswa');
+      XLSX.writeFile(wb, 'Template_Import_Siswa_ESSAPO.xlsx');
+    }
 
-        const res = await apiCall({ action: 'importStudents', students });
+    function handleStudentFileSelect(event) {
+      const file = event.target.files[0];
+      const previewBox = document.getElementById('excelPreviewBox');
+      const btnImport = document.getElementById('btnImportExcel');
+      state.parsedExcelStudents = [];
+      btnImport.disabled = true;
+
+      if (!file) {
+        previewBox.classList.add('hidden');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        return alert('Library pembaca Excel belum siap. Periksa koneksi internet Anda lalu muat ulang halaman.');
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+          const normalized = rows.map(row => {
+            const clean = {};
+            Object.keys(row).forEach(k => {
+              clean[String(k).trim().toLowerCase().replace(/\s+/g, '_')] = String(row[k] ?? '').trim();
+            });
+            return {
+              nis: clean.nis || clean.no_induk || '',
+              nama: clean.nama_siswa || clean.nama || '',
+              kelas: (clean.kelas || '').toUpperCase(),
+              namaOrtu: clean.nama_ortu || clean.wali_murid || clean.nama_wali || '',
+              noWaOrtu: clean.no_wa_ortu || clean.no_wa || clean.wa || clean.telepon || '',
+              pin: clean.pin || clean.pin_akses || ''
+            };
+          }).filter(s => s.nis && s.nama);
+
+          if (normalized.length === 0) {
+            previewBox.classList.remove('hidden');
+            previewBox.innerHTML = 'Tidak ditemukan baris siswa valid. Pastikan nama header kolom sesuai template (<code>NIS, Nama_Siswa, Kelas, Nama_Ortu, No_WA_Ortu, PIN</code>).';
+            return;
+          }
+
+          state.parsedExcelStudents = normalized;
+          previewBox.classList.remove('hidden');
+          previewBox.innerHTML = `Siap mengimpor <strong>${normalized.length} data siswa</strong> dari file <em>${escHtml(file.name)}</em> (contoh baris pertama: ${escHtml(normalized[0].nis)} - ${escHtml(normalized[0].nama)} - Kelas ${escHtml(normalized[0].kelas)}).`;
+          btnImport.disabled = false;
+        } catch (err) {
+          alert('Gagal membaca file Excel: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function importStudentsFromExcel() {
+      try {
+        if (!state.parsedExcelStudents || state.parsedExcelStudents.length === 0) {
+          return alert('Pilih file Excel (.xlsx / .xls / .csv) berisi data siswa terlebih dahulu.');
+        }
+        const btnImport = document.getElementById('btnImportExcel');
+        btnImport.disabled = true;
+        btnImport.textContent = 'Mengunggah ke Database...';
+
+        const res = await apiCall({ action: 'importStudents', students: state.parsedExcelStudents });
         alert(res.message);
         if (res.ok) {
-          document.getElementById('csvStudentsInput').value = '';
+          document.getElementById('excelStudentsFile').value = '';
+          document.getElementById('excelPreviewBox').classList.add('hidden');
+          state.parsedExcelStudents = [];
           await loadTuDashboard();
         }
-      } catch (e) { alert(e.message); }
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        const btnImport = document.getElementById('btnImportExcel');
+        btnImport.textContent = 'Upload & Simpan ke Database Siswa';
+        btnImport.disabled = state.parsedExcelStudents.length === 0;
+      }
     }
 
     /* ==================== CETAK DOKUMEN & EKSPOR ==================== */
